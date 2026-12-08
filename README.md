@@ -1,187 +1,279 @@
+<p align="center">
+  <img src="docs/readme/banner.jpg" alt="Cuentas Claras: tus cuentas, claras en 30 segundos" width="100%">
+</p>
+
 # Cuentas Claras
 
-Plataforma de inteligencia financiera para tiendas pequeñas en México (abarrotes, papelerías, boutiques…). El dueño sube sus Excel y ve en menos de 30 segundos si está ganando, qué producto le deja más, dónde gasta de más y si le va a alcanzar el efectivo.
+**Tus cuentas, claras en 30 segundos.** Plataforma de inteligencia financiera para tiendas pequeñas en México: sube tus Excel y entiende si estás ganando, qué producto te deja más, dónde gastas de más y si te va a alcanzar el efectivo.
 
-> **El código calcula, la IA explica.** Todas las cifras salen de SQL y Python. La IA local (Ollama) solo las redacta, y una *guardia de cifras* descarta cualquier oración que contenga un número que no venga de los datos.
+![Estado](https://img.shields.io/badge/estado-prototipo%20local-orange)
+![React](https://img.shields.io/badge/React-19-61DAFB)
+![Vite](https://img.shields.io/badge/Vite-8-646CFF)
+![TypeScript](https://img.shields.io/badge/TypeScript-7-3178C6)
+![FastAPI](https://img.shields.io/badge/FastAPI-Python-009688)
+![MySQL](https://img.shields.io/badge/MySQL-8-4479A1)
+![Ollama](https://img.shields.io/badge/Ollama-local-black)
 
-| Capa | Tecnología |
-|---|---|
-| Frontend | React 19 + Vite + TypeScript, Recharts, Framer Motion, Web Speech API (voz en español) |
-| Backend | Python 3.12+ · FastAPI · SQLAlchemy Core · Pydantic |
-| Base de datos | MySQL 8 (SQLite solo para pruebas automáticas) |
-| IA | Ollama local (`llama3.2:3b`) para mapear columnas y redactar alertas y respuestas |
-| Pronóstico | `ForecastService` con promedio móvil (fase 1), listo para Prophet o ARIMA (fase 2) |
+Cuentas Claras convierte los archivos de una tienda —ventas, compras, gastos y catálogo— en un tablero claro para quien no es contador. El dueño ve primero un **Inicio sencillo** con tarjetas en lenguaje llano y puede pasar a un **modo avanzado** con resumen, finanzas, productos, flujo de efectivo, alertas, proyecciones, impuestos y deudas.
 
----
+> **El código calcula, la IA explica.** Todas las cifras salen de SQL y Python. La IA local (Ollama) solo redacta; una **guardia de cifras** descarta cualquier oración que incluya un número que no venga de los datos.
 
-## 1. Requisitos
+Funciona para abarrotes, papelerías, boutiques y otros negocios pequeños. El asistente **Clara** responde por texto o voz con hechos ya calculados, y la app sigue funcionando sin IA usando textos de plantilla.
 
-- Python 3.12 o superior (probado con 3.14)
-- Node.js 20 o superior (probado con 24)
-- MySQL 8.0 corriendo en local
-- [Ollama](https://ollama.com) con el modelo descargado: `ollama pull llama3.2:3b`
-  (es opcional: sin Ollama todo funciona con textos de plantilla)
+## Capturas
 
-## 2. Base de datos (MySQL)
+| Acceso | Inicio sencillo |
+| :---: | :---: |
+| [![Acceso](docs/readme/acceso.jpg)](docs/readme/acceso.jpg) | [![Inicio sencillo](docs/readme/sencillo.jpg)](docs/readme/sencillo.jpg) |
+| Sesión con accesos rápidos a la demostración. | Cómo te fue, ventas por mes y lo que viene en lenguaje llano. |
 
-El archivo **`database/cuentas_claras.sql`** crea la base `cuentas_claras` con todas las tablas, la vista `v_ventas_diarias` y los datos de demostración: 3 tiendas con 2 años de historia (octubre 2024 a septiembre 2026).
+| Resumen | Finanzas |
+| :---: | :---: |
+| [![Resumen](docs/readme/resumen.jpg)](docs/readme/resumen.jpg) | [![Finanzas](docs/readme/finanzas.jpg)](docs/readme/finanzas.jpg) |
+| Ventas, ganancia y gastos con comparación e indicadores. | Estado de resultados, equilibrio y margen de seguridad. |
 
-**Opción A: MySQL Workbench.** Abre *File → Open SQL Script*, elige `database/cuentas_claras.sql` y ejecútalo (⚡).
+| Productos | Flujo de efectivo |
+| :---: | :---: |
+| [![Productos](docs/readme/productos.jpg)](docs/readme/productos.jpg) | [![Flujo de efectivo](docs/readme/flujo.jpg)](docs/readme/flujo.jpg) |
+| Margen por producto, top 5 y semáforo de inventario. | Saldo real y proyección a 30 días con rango probable. |
 
-**Opción B: terminal.**
+| Alertas | Asistente Clara |
+| :---: | :---: |
+| [![Alertas](docs/readme/alertas.jpg)](docs/readme/alertas.jpg) | [![Asistente Clara](docs/readme/asistente.jpg)](docs/readme/asistente.jpg) |
+| Reglas deterministas, umbrales y avisos por urgencia. | Preguntas por texto o voz con cifras calculadas. |
+
+Las capturas se tomaron ejecutando el proyecto en local (`localhost:5173`, API en `:8000`) con los datos de demostración.
+
+## Qué incluye
+
+- **Inicio sencillo:** «cómo te fue», ventas por mes, lo que viene, compras, impuestos y deudas en tarjetas y palabras de todos los días.
+- **Resumen avanzado:** ventas, ganancia y gastos del periodo con comparación contra el trimestre anterior, datos clave y seis indicadores.
+- **Finanzas:** estado de resultados, punto de equilibrio, margen de seguridad y distribución de los gastos.
+- **Productos e inventario:** margen por producto, top 5 por ganancia, semáforo de existencias y dinero inmovilizado.
+- **Flujo de efectivo:** entradas y salidas, saldo real y proyección a 30 días con rango pesimista-optimista.
+- **Alertas:** reglas deterministas con umbrales configurables, ordenadas por urgencia y redactadas por IA.
+- **Proyecciones:** pronóstico de 4, 8 o 12 semanas, escenarios «¿qué pasa si…?», utilidad, efectivo diario, presupuesto de compra y reparto de la utilidad.
+- **Impuestos:** estimación de ISR e IVA, comparación RESICO / Actividades Empresariales, calendario y clasificador de deducciones.
+- **Deudas:** tarjetas, créditos y proveedores; indicadores, amortización, ahorro por pago extra y estrategias avalancha y bola de nieve.
+- **Importar y equipo:** Excel/CSV con mapeo por IA, revisión de filas con problemas, deshacer y accesos de solo lectura.
+- **Asistente Clara:** preguntas por texto o voz, respuestas con cifras calculadas y guardia numérica.
+- **Modo sin IA:** la app funciona con textos de plantilla si Ollama no está disponible.
+
+## Cómo funciona
+
+1. **Sube tus archivos.** Empieza por el catálogo de productos y después carga ventas, compras y gastos.
+2. **Revisa el mapeo.** La IA propone qué columna es qué viendo solo encabezados y cinco filas de muestra; tú confirmas.
+3. **Mira tus números.** El backend calcula KPIs, estado de resultados, equilibrio, inventario, flujo y alertas.
+4. **Pregunta o actúa.** Clara explica las cifras, revisa proyecciones, impuestos y deudas, y te ayuda a decidir el siguiente paso.
+
+## Stack tecnológico
+
+| Capa | Tecnología | Uso |
+| --- | --- | --- |
+| Frontend | React 19 · Vite 8 · TypeScript 7 | Aplicación, rutas, estado y tipado. |
+| Interfaz | Recharts · Framer Motion · Lucide · Inter | Gráficas, movimiento, iconos y tipografía. |
+| Voz | Web Speech API | Dictado y lectura en español en Chrome y Edge. |
+| Backend | FastAPI · Pydantic · SQLAlchemy Core | API REST, validación y acceso a datos. |
+| Base de datos | MySQL 8 · PyMySQL · Alembic | Datos del negocio y migraciones versionadas. |
+| Ingesta | pandas · openpyxl | Lectura y limpieza de Excel/CSV. |
+| IA local | Ollama · llama3.2:3b | Mapeo de columnas y redacción de alertas y respuestas. |
+| Pronóstico | ForecastService | Promedio móvil en fase 1, preparado para Prophet o ARIMA. |
+
+## Requisitos
+
+- **Python 3.12 o superior** (probado con 3.14).
+- **Node.js 20 o superior** y npm (probado con 24).
+- **MySQL 8** para la experiencia completa con datos de demostración.
+- **Ollama** (opcional) y el modelo `llama3.2:3b`.
+
+```bash
+ollama pull llama3.2:3b
+```
+
+SQLite se usa en las pruebas automáticas y también se puede configurar como `DATABASE_URL` para una demo local.
+
+## Base de datos
+
+`database/cuentas_claras.sql` crea la base `cuentas_claras`, todas las tablas, la vista `v_ventas_diarias` y datos de demostración: tres tiendas con dos años de historia. `database/schema.sql` trae solo el esquema, sin datos.
+
+**MySQL Workbench:** abre *File → Open SQL Script*, elige `database/cuentas_claras.sql` y ejecútalo.
+
+**Terminal:**
+
 ```powershell
 & "C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe" -u root -p < database\cuentas_claras.sql
 ```
 
-`database/schema.sql` trae solo el esquema, sin datos, para empezar en limpio.
+Si cargaste el SQL, las tablas ya existen. Para una base vacía compatible con migraciones:
 
-## 3. Backend
+```powershell
+cd backend
+alembic upgrade head
+```
+
+## Puesta en marcha
+
+### 1. Backend
 
 ```powershell
 cd backend
 python -m venv .venv
-.venv\Scripts\activate
+.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-copy .env.example .env        # y edita DATABASE_URL y JWT_SECRET
+```
+
+Crea `backend/.env` (no se versiona) con la conexión y los secretos:
+
+```dotenv
+DATABASE_URL=mysql+pymysql://root:CLAVE@localhost:3306/cuentas_claras?charset=utf8mb4
+JWT_SECRET=un-secreto-largo-y-aleatorio
+JWT_EXPIRA_HORAS=12
+OLLAMA_URL=http://127.0.0.1:11434
+OLLAMA_MODELO=llama3.2:3b
+OLLAMA_TIMEOUT=120
+CORS_ORIGENES=["http://localhost:5173","http://127.0.0.1:5173"]
+MAX_ARCHIVO_MB=5
+```
+
+Genera `JWT_SECRET` con:
+
+```powershell
+python -c "import secrets; print(secrets.token_urlsafe(48))"
+```
+
+Arranca la API:
+
+```powershell
 uvicorn app.main:app --reload --port 8000
 ```
 
-La documentación interactiva de la API queda en http://localhost:8000/docs.
+Documentación interactiva: <http://localhost:8000/docs>. Salud: <http://localhost:8000/api/salud>.
 
-### Variables de entorno (`backend/.env`)
+### 2. Frontend
 
-| Variable | Ejemplo | Para qué |
-|---|---|---|
-| `DATABASE_URL` | `mysql+pymysql://root:CLAVE@localhost:3306/cuentas_claras?charset=utf8mb4` | Conexión a MySQL |
-| `JWT_SECRET` | 48 caracteres aleatorios | Firma de las sesiones. Genera uno con `python -c "import secrets; print(secrets.token_urlsafe(48))"` |
-| `JWT_EXPIRA_HORAS` | `12` | Duración de la sesión |
-| `OLLAMA_URL` | `http://127.0.0.1:11434` | Servidor de Ollama |
-| `OLLAMA_MODELO` | `llama3.2:3b` | Modelo local |
-| `OLLAMA_TIMEOUT` | `120` | Segundos máximos por respuesta |
-| `CORS_ORIGENES` | `["http://localhost:5173"]` | Origen del frontend |
-| `MAX_ARCHIVO_MB` | `5` | Tamaño máximo de un Excel |
-
-### Regenerar los datos de demostración
-
-```powershell
-cd backend
-python -m scripts.generar_seed            # reescribe database/schema.sql y database/cuentas_claras.sql
-python -m scripts.generar_seed --cargar   # además los inserta en DATABASE_URL
-```
-
-La generación es reproducible (semilla fija) y valida que cada tienda tenga al menos 700 ventas, 700 compras y 700 gastos.
-
-### Migraciones
-
-El esquema vive en `backend/app/db/models.py` y Alembic lo versiona:
-```powershell
-alembic upgrade head      # base vacía
-alembic stamp head        # si cargaste cuentas_claras.sql (las tablas ya existen)
-```
-
-### Pruebas del backend
-
-Desde la raíz del proyecto, ejecuta pytest con el entorno virtual del backend:
-```powershell
-cd backend
-.\.venv\Scripts\python.exe -m pytest
-```
-
-También puedes activar el entorno con `.\.venv\Scripts\Activate.ps1` y ejecutar `python -m pytest`. No uses `npm test` en `backend`: el proyecto de Node está en `frontend`.
-
-## 4. Frontend
+En otra terminal, desde la raíz:
 
 ```powershell
 cd frontend
 npm install
-npm run dev               # http://localhost:5173  (redirige /api al backend en :8000)
+npm run dev
 ```
 
-**La voz** (dictar con el micrófono y escuchar las respuestas en español) funciona en **Chrome y Edge**: la primera vez el navegador pide permiso para el micrófono.
+Abre <http://localhost:5173>. Vite reenvía `/api` al backend en el puerto 8000, así que ambos procesos deben estar activos.
 
-## 5. Cuentas de demostración
+### 3. Ollama (opcional)
 
-Todas usan la contraseña **`Demo2026!`**. La pantalla de inicio tiene botones de acceso rápido.
+Instala Ollama, inicia el servicio y descarga el modelo. Si no está disponible, la app usa textos de plantilla. La URL, el modelo y el tiempo de espera se configuran en `backend/.env`.
 
-| Usuario | Negocio | Qué muestra |
-|---|---|---|
-| ana.ruiz@example.com | Papelería El Lápiz Feliz (CDMX) | **Caso base de CLAUDE.md §12**: ene–sep 2026 ventas $170,000 · costo $75,000 · gastos $30,000 · utilidad $65,000 · margen 38.2%. Temporada de regreso a clases, caída en septiembre, calculadora con margen de 8% y cuaderno por agotarse |
-| lupita.martinez@example.com | Abarrotes Doña Lupita (Guadalajara) | Margen neto bajo (~10%), Coca-Cola 2 L con margen de 6.8%, costo del huevo +14% sin subir el precio, leche por agotarse |
-| sofia.herrera@example.com | Boutique Brisa (Puebla) | Temporadas (Día de las Madres, Buen Fin, Navidad), pérdida en septiembre, gastos que crecen más rápido que las ventas, compra de invierno y **flujo proyectado negativo** |
-| carlos.mendez@example.com | Las tres (contador) | Acceso de **solo lectura** a varios negocios |
+## Accesos de demostración
 
-| Tabla | Papelería | Abarrotes | Boutique |
-|---|---|---|---|
-| Productos | 35 | 45 | 28 |
-| Ventas | 11,357 | 24,856 | 3,216 |
-| Compras de producto | 813 | 3,544 | 1,122 |
-| Gastos operativos | 744 | 739 | 777 |
+La contraseña compartida es **`Demo2026!`**. La pantalla de acceso también ofrece botones rápidos.
 
-## 6. Pruebas
+| Cuenta | Negocio | Perfil |
+| --- | --- | --- |
+| `ana.ruiz@example.com` | Papelería El Lápiz Feliz | Caso base sano, temporada escolar y calculadora con margen bajo. |
+| `lupita.martinez@example.com` | Abarrotes Doña Lupita | Margen neto bajo, producto de margen mínimo y costos al alza. |
+| `sofia.herrera@example.com` | Boutique Brisa | Temporadas, pérdida en septiembre y flujo proyectado negativo. |
+| `carlos.mendez@example.com` | Las tres | Acceso de solo lectura a varios negocios. |
+
+## Estructura
+
+```text
+.
+├── backend/
+│   ├── app/
+│   │   ├── api/              rutas FastAPI, autenticación JWT y permisos
+│   │   ├── finance/          fórmulas, consultas SQL y KPIs
+│   │   ├── forecasting/      pronósticos
+│   │   ├── alerts/           reglas deterministas y redacción
+│   │   ├── chat/             intención, hechos calculados y Clara
+│   │   ├── ingestion/        lectura, mapeo y carga de Excel/CSV
+│   │   ├── inicio/           datos del Inicio sencillo
+│   │   ├── proyecciones/     escenarios, efectivo y presupuesto
+│   │   ├── impuestos/        ISR, IVA y parámetros fiscales
+│   │   ├── deudas/           amortización y estrategias de pago
+│   │   ├── llm/              cliente Ollama y guardia de cifras
+│   │   └── db/               esquema y conexión
+│   ├── alembic/              migraciones
+│   ├── scripts/              generación de datos de demostración
+│   └── tests/                pruebas del backend
+├── frontend/
+│   └── src/
+│       ├── pages/            Inicio, Resumen, Finanzas, Productos, Flujo, Alertas, etc.
+│       ├── components/       layout, chat, gráficas y UI
+│       ├── context/          sesión, periodo y chat
+│       ├── hooks/            acceso a la API
+│       ├── lib/              cliente API, formato, periodos y voz
+│       └── styles/           estilos globales y de pantallas
+├── database/                 schema.sql y cuentas_claras.sql
+├── docs/                     decisiones, esquema y predictivo
+├── datos_prueba/             Excel de ejemplo
+└── GUIA_PROYECTO.md          recorrido rápido por el código
+```
+
+## API principal
+
+| Método | Ruta | Uso |
+| --- | --- | --- |
+| POST | `/api/auth/registro`, `/api/auth/login` | Crear cuenta e iniciar sesión. |
+| GET | `/api/salud` | Estado del servicio. |
+| GET | `/api/empresas/{id}/inicio` | Cifras del Inicio sencillo. |
+| GET | `/api/empresas/{id}/resumen` | KPIs, comparación y datos clave. |
+| GET | `/api/empresas/{id}/finanzas` | Estado de resultados y punto de equilibrio. |
+| GET | `/api/empresas/{id}/productos` | Margen por producto y semáforo de inventario. |
+| GET | `/api/empresas/{id}/flujo` | Saldo y proyección de efectivo. |
+| GET | `/api/empresas/{id}/alertas` | Alertas deterministas, opcionalmente redactadas por IA. |
+| GET | `/api/empresas/{id}/proyecciones` | Pronóstico, escenarios y presupuesto. |
+| GET | `/api/empresas/{id}/impuestos` | ISR, IVA y calendario fiscal. |
+| GET | `/api/empresas/{id}/deudas` | Deudas, amortización y estrategias. |
+| POST | `/api/empresas/{id}/chat` | Respuesta de Clara, completa o en streaming. |
+| POST | `/api/empresas/{id}/importaciones/analizar` | Analizar un Excel/CSV antes de cargarlo. |
+| GET, POST | `/api/empresas/{id}/accesos` | Quién puede ver el negocio y con qué permiso. |
+
+## Cómo se calcula
+
+- **KPIs y estado de resultados:** `backend/app/finance/`.
+- **Punto de equilibrio:** gastos fijos divididos entre el margen de contribución.
+- **Pronóstico:** promedio móvil como línea base; la interfaz está preparada para Prophet o ARIMA.
+- **Alertas:** reglas deterministas con umbrales por empresa.
+- **Impuestos y deudas:** cálculos locales en `backend/app/impuestos/` y `backend/app/deudas/`.
+- **Guardia de cifras:** si el texto de la IA contiene un número que no está en los datos calculados, se descarta y se usa la plantilla.
+
+## Pruebas
 
 ```powershell
-cd backend;  pytest          # 82 pruebas: fórmulas, caso base, aislamiento, ingesta, chat y guardia
-cd frontend; npm test        # 14 pruebas: formato, periodos, voz y componentes
+cd backend
+.\.venv\Scripts\python.exe -m pytest
+
+cd ..\frontend
+npm test
+npm run build
+npm run typecheck
 ```
 
-Las pruebas del backend usan SQLite en memoria con el dataset completo y un LLM simulado, así que no requieren MySQL ni Ollama.
+Las pruebas del backend usan SQLite en memoria con el dataset completo y un LLM simulado: no requieren MySQL ni Ollama.
 
-> Proyecciones, impuestos y deudas: ver [docs/predictivo.md](docs/predictivo.md). Después de actualizar el código ejecuta `alembic upgrade head` (migración `0003`).
+## Datos y privacidad
 
-## 7. Cómo subir un Excel (usuario nuevo)
+- Las sesiones usan JWT con duración configurable y permisos por empresa.
+- Cada negocio queda aislado; el rol `consulta` solo puede leer.
+- La IA corre en local con Ollama y solo recibe encabezados y cinco filas de muestra para mapear columnas.
+- La guardia numérica evita que la IA invente cifras.
+- No hay cuentas en la nube ni sincronización entre computadoras: la base de datos vive en el equipo donde se ejecuta.
 
-1. Crea tu cuenta y entra a **Importar datos → Tutorial**.
-2. Sube primero tu **catálogo de productos** (con tus existencias de hoy). Después sube ventas, compras y gastos.
-3. Tu archivo puede tener títulos arriba, filas de totales o columnas con otros nombres ("P. Unitario", "Importe"). Puedes descargar una plantilla si no tienes formato.
-4. Revisa cómo se entendieron tus columnas. La IA ve solo los encabezados y 5 filas de muestra.
-5. Revisa qué filas tienen problemas (con número de fila y motivo) y confirma. Puedes **deshacer** cualquier carga desde el historial.
+## Limitaciones conocidas
 
-En `backend/tests/fixtures/` hay 5 archivos de ejemplo con formatos realistas (`.xlsx` y `.csv` con `;`, coma decimal, títulos, totales, duplicados y una fórmula maliciosa).
+- La experiencia completa requiere MySQL 8 y cargar el SQL de demostración.
+- Los impuestos son una estimación orientativa, no asesoría fiscal ni contable.
+- El pronóstico de fase 1 es un promedio móvil; no sustituye un modelo estacional avanzado.
+- La voz funciona en Chrome y Edge.
+- No existe un despliegue público estable; el proyecto está pensado para ejecutarse en local.
 
-## 8. Estructura
+## Documentación
 
-```
-backend/
-  app/
-    api/          rutas FastAPI, autenticación JWT, permisos por empresa
-    finance/      fórmulas (§7), consultas SQL, servicio de KPIs/estado de resultados/flujo
-    forecasting/  ForecastService (promedio móvil → Prophet/ARIMA)
-    alerts/       reglas deterministas + redacción con LLM
-    chat/         intención y periodo, hechos calculados, asistente "Clara"
-    ingestion/    lectura segura, mapeo IA, limpieza, carga, plantillas
-    llm/          cliente Ollama y guardia de cifras
-    db/           esquema (fuente única) y conexión
-  scripts/generar_seed.py
-  tests/
-frontend/src/
-  pages/          Resumen, Finanzas, Productos, Flujo, Alertas, Importar, Asistente, Acceso
-  components/     layout, chat (voz), gráficas, UI
-  context/        sesión, periodo, chat
-  lib/            api, formato, periodos, voz
-database/         schema.sql y cuentas_claras.sql (generados)
-docs/             decisiones.md y esquema.md
-```
+- [GUIA_PROYECTO.md](GUIA_PROYECTO.md): ejecución, mapa de carpetas y comandos.
+- [docs/decisiones.md](docs/decisiones.md): decisiones técnicas y sus motivos.
+- [docs/esquema.md](docs/esquema.md): tablas y relaciones.
+- [docs/predictivo.md](docs/predictivo.md): proyecciones, impuestos y deudas.
 
-## 9. Endpoints principales
-
-| Método | Ruta | Descripción |
-|---|---|---|
-| POST | `/api/auth/registro`, `/api/auth/login` | Cuenta y sesión |
-| GET | `/api/empresas/{id}/resumen?desde&hasta` | KPIs, comparación y datos clave |
-| GET | `/api/empresas/{id}/finanzas` | Estado de resultados, gastos y punto de equilibrio |
-| GET | `/api/empresas/{id}/productos` | Margen por producto e inventario con semáforo |
-| GET | `/api/empresas/{id}/flujo` | Entradas y salidas, saldo y proyección a 30 días |
-| GET | `/api/empresas/{id}/forecast?serie&id_producto&dias` | Pronóstico (línea base; misma firma para fase 2) |
-| GET | `/api/empresas/{id}/alertas?redactar_ia=true` | Alertas deterministas, redactadas por IA |
-| PUT | `/api/empresas/{id}/umbrales` | Umbrales de alertas configurables |
-| GET | `/api/empresas/{id}/inicio` | Inicio sencillo: pocas cifras ya calculadas (cómo te fue, 6 meses, productos, lo que viene, impuestos y deudas) |
-| POST | `/api/empresas/{id}/chat` | Respuesta completa `{"answer": …}`. Opcionales: `sencillo` (palabras de todos los días) y `usar_ia: false` (solo el texto del sistema) |
-| POST | `/api/empresas/{id}/chat/stream` | Respuesta en streaming (NDJSON) |
-| POST | `/api/empresas/{id}/importaciones/analizar` → `/{token}/previsualizar` → `/{token}/confirmar` | Ingesta de Excel/CSV |
-| DELETE | `/api/empresas/{id}/importaciones/{id_importacion}` | Deshacer una carga |
-| GET, POST | `/api/empresas/{id}/accesos` | Quién ve el negocio; invitar a una cuenta existente como `consulta` (solo dueño) |
-| PATCH, DELETE | `/api/empresas/{id}/accesos/{id_usuario}` | Cambiar permiso (`consulta` ↔ `dueno`) o quitar acceso a otra persona (solo dueño) |
-| PATCH | `/api/auth/yo` | Cambiar tu nombre |
-| POST | `/api/auth/password` | Cambiar tu contraseña (pide la actual) |
-
-> Los consejos son orientativos y no constituyen asesoría financiera, contable ni fiscal.
+> Los consejos de Cuentas Claras son orientativos y no constituyen asesoría financiera, contable ni fiscal.
